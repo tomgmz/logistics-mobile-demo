@@ -31,6 +31,21 @@
         "EXPO_PUBLIC_IOS_PASSKEYS": "$EXPO_PUBLIC_IOS_PASSKEYS"
       }
     },
+    "demo": {
+      "channel": "demo",
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "APP_VARIANT": "demo",
+        "EXPO_PUBLIC_DEMO_MODE": "1",
+        "EXPO_PUBLIC_API_URL": "$EXPO_PUBLIC_DEMO_API_URL",
+        "EXPO_PUBLIC_SUPABASE_URL": "$EXPO_PUBLIC_DEMO_SUPABASE_URL",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "$EXPO_PUBLIC_DEMO_SUPABASE_ANON_KEY",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "$EXPO_PUBLIC_GOOGLE_MAPS_API_KEY",
+        "EXPO_PUBLIC_NAV_PROVIDER": "$EXPO_PUBLIC_NAV_PROVIDER",
+        "EXPO_PUBLIC_IOS_PASSKEYS": "0"
+      }
+    },
     "production": {
       "autoIncrement": false,
       "channel": "production",

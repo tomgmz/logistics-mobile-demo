@@ -19,6 +19,7 @@ import { configureNetwork } from '../lib/network'
 import { warnIfUnsupportedDevice } from '../lib/deviceSupport'
 import { appAlert } from '../lib/appAlert'
 import { AppAlertHost } from '../components/ui/AppAlertHost'
+import { DemoMark } from '../components/DemoMark'
 
 SplashScreen.preventAutoHideAsync()
 // Online = our server answers, on Wi-Fi or mobile data alike (lib/network).
@@ -121,6 +122,7 @@ export default function RootLayout() {
           />
           {/* Every pop-up in the app (lib/appAlert), in the Figma card style. */}
           <AppAlertHost />
+          <DemoMark />
         </SafeAreaProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>

@@ -8,8 +8,20 @@ loadEnv({ path: path.resolve(__dirname, '.env') })
 
 // FCM config for Android push. Only referenced once the file is present, so
 // builds keep working until you add it (Firebase Console → google-services.json).
-const googleServicesFile = process.env.GOOGLE_SERVICES_JSON ?? path.resolve(__dirname, 'google-services.json')
+//
+// Panel demo build (APP_VARIANT=demo, eas.json "demo" profile, 2026-11-30): its
+// own app id and name so it installs NEXT TO the real app, its own scheme and
+// update channel, and it talks to the demo API (TEST database). Its push needs
+// google-services.demo.json (Firebase app for ph.logistics8338.mobile.demo);
+// without that file the demo app builds and runs, just with no push alerts.
+// The real google-services.json is never used for it: its package would not
+// match and the Android build would fail.
+const isDemo = process.env.APP_VARIANT === 'demo'
+const googleServicesFile = isDemo
+  ? (process.env.GOOGLE_SERVICES_JSON_DEMO ?? path.resolve(__dirname, 'google-services.demo.json'))
+  : (process.env.GOOGLE_SERVICES_JSON ?? path.resolve(__dirname, 'google-services.json'))
 const androidGoogleServices = existsSync(googleServicesFile) ? { googleServicesFile } : {}
+const APP_ID = isDemo ? 'ph.logistics8338.mobile.demo' : 'ph.logistics8338.mobile'
 
 // Passkey RP ID — must match the backend's WEBAUTHN_RP_ID.
 const PASSKEY_DOMAIN = '8338logistics.delivery'
@@ -22,8 +34,8 @@ const iosPasskeys = process.env.EXPO_PUBLIC_IOS_PASSKEYS === '1'
 
 export default {
   expo: {
-    scheme: 'logistics-mobile',
-    name: '8338 Logistics',
+    scheme: isDemo ? 'logistics-mobile-demo' : 'logistics-mobile',
+    name: isDemo ? '8338 Demo' : '8338 Logistics',
     slug: 'logistics-mobile',
     version: '1.1.0',
     runtimeVersion: {
@@ -39,7 +51,7 @@ export default {
     },
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'ph.logistics8338.mobile',
+      bundleIdentifier: APP_ID,
       buildNumber: '1',
       // Passkeys on iPhone: only with EXPO_PUBLIC_IOS_PASSKEYS=1 (see iosPasskeys
       // above). Also needs /.well-known/apple-app-site-association on the domain
@@ -58,7 +70,7 @@ export default {
     },
     android: {
       ...androidGoogleServices,
-      package: 'ph.logistics8338.mobile',
+      package: APP_ID,
       versionCode: 2,
       "ndkVersion": "27.1.12297006",
       softwareKeyboardLayoutMode: "resize",
