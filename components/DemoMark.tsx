@@ -8,6 +8,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
  */
 export const IS_DEMO = process.env.EXPO_PUBLIC_DEMO_MODE === '1'
 
+/** The seed's panel demo drivers (seed-scenarios.mjs --e2e --demo). */
+export type DemoDriverKey = 'demodriver001' | 'demodriver002'
+export const DEMO_DRIVERS: { value: DemoDriverKey; label: string }[] = [
+  { value: 'demodriver001', label: 'Juan Dela Cruz (main driver)' },
+  { value: 'demodriver002', label: 'Pedro Santos (second driver)' },
+]
+
 export function DemoMark() {
   const insets = useSafeAreaInsets()
   if (!IS_DEMO) return null

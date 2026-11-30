@@ -385,6 +385,21 @@ export async function loginWithPassword(email: string, password: string): Promis
   return auth
 }
 
+/**
+ * Panel demo build only: sign in as a seeded demo driver. The demo API holds the
+ * password (POST /auth/demo-login answers 404 on any other server).
+ */
+export async function loginAsDemoDriver(driver: string): Promise<AuthResponse> {
+  const { data } = await api.post<{ status: string; data: AuthResponse }>('/auth/demo-login', { driver })
+  const auth = data.data
+  if (!auth?.accessToken || !auth?.refreshToken) {
+    throw new Error('demo login response is missing token fields.')
+  }
+  await TokenStore.setAccess(auth.accessToken)
+  await TokenStore.setRefresh(auth.refreshToken)
+  return auth
+}
+
 export async function changePassword(password: string): Promise<void> {
   await api.post('/auth/change-password', { password })
 }

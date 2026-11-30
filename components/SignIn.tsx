@@ -26,7 +26,10 @@ import {
   verifyOtp,
   passkeyAuthOptions,
   passkeyAuthVerify,
+  loginAsDemoDriver,
 } from '../lib/api/auth.api'
+import Dropdown from './ui/Dropdown'
+import { IS_DEMO, DEMO_DRIVERS, type DemoDriverKey } from './DemoMark'
 import { useAuthStore } from '../lib/store/auth.store'
 import { getMobileRoute } from '../lib/config/roleRoutes'
 import { checkPasskeySupport, getPasskey, PasskeyCancelled } from '../lib/passkeys'
@@ -745,6 +748,29 @@ export default function SignInScreen() {
     if (digits.length === 6) handleOtpSubmit(digits)
   }
 
+  // Panel demo build only: sign in as a seeded demo driver in one tap.
+  const [demoDriver, setDemoDriver] = useState<DemoDriverKey>(DEMO_DRIVERS[0].value)
+  const handleDemoSignIn = useCallback(async () => {
+    if (inFlight.current) return
+    setError(null)
+    setLoading(true)
+    inFlight.current = true
+    let navigated = false
+    try {
+      const auth = await loginAsDemoDriver(demoDriver)
+      setTokens(auth.accessToken, auth.refreshToken)
+      const me = await getMe()
+      setUser(me)
+      navigated = true
+      router.replace(getMobileRoute(me.role) as any)
+    } catch (err: any) {
+      setError(extractMessage(err, 'Could not sign in to the demo driver. Try again.'))
+    } finally {
+      inFlight.current = false
+      if (!navigated) setLoading(false)
+    }
+  }, [demoDriver, setUser, setTokens])
+
   const handlePasswordSubmit = useCallback(async () => {
     if (inFlight.current) return
     if (lockState !== 'none') return
@@ -951,6 +977,24 @@ export default function SignInScreen() {
                   title="Sign in"
                   subtitle="Enter your work email to get started."
                 />
+
+                {IS_DEMO && (
+                  <View style={{ marginBottom: 24, gap: 10 }}>
+                    <FieldLabel>Demo: sign in as</FieldLabel>
+                    <Dropdown
+                      value={demoDriver}
+                      options={DEMO_DRIVERS}
+                      onChange={setDemoDriver}
+                      accessibilityLabel="Demo driver"
+                    />
+                    <SubmitButton
+                      label="Sign in as demo driver"
+                      icon="arrow-forward"
+                      onPress={handleDemoSignIn}
+                      loading={loading}
+                    />
+                  </View>
+                )}
 
                 <FieldLabel>Email address</FieldLabel>
                 <InputWrap hasError={!!error} focused={focusedField === 'email'}>
