@@ -7,7 +7,7 @@
  * same name, so a demo build that reused those names shipped production's
  * addresses (2026-12-03). Names production never sets cannot be overridden.
  */
-const IS_DEMO_BUILD = process.env.EXPO_PUBLIC_DEMO_MODE === '1'
+export const IS_DEMO_BUILD = process.env.EXPO_PUBLIC_DEMO_MODE === '1'
 
 export const API_URL = IS_DEMO_BUILD
   ? process.env.EXPO_PUBLIC_DEMO_API_URL

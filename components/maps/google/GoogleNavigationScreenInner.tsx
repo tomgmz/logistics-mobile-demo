@@ -71,6 +71,7 @@ import { groupCargoByDestination, itemName, manifestFor, manifestForTripStop } f
 import { applyLocalLoads, lineTotal, planCoversCargo, type CargoLine } from '../../../lib/tripCargo'
 import type { LoadLine, LoadedQuantities } from '../shared/StopProofModal'
 import { legCoordinates, readCurrentFix, distanceInMetres } from '../../../lib/stopGeofence'
+import { IS_DEMO_BUILD } from '../../../lib/endpoints'
 import { GoogleNavSheet, SHEET_PEEK_H } from './GoogleNavSheet'
 import { OfflineRoutePreview } from './OfflineRoutePreview'
 import { C } from '../../../theme/navigation.theme'
@@ -1038,7 +1039,8 @@ function GoogleNavInner({ bookingId, routeToken, earlyStart = false, onBack }: P
         readCurrentFix().catch(() => null),
         new Promise<null>((r) => setTimeout(() => r(null), 5000)),
       ])
-      const near = !!fix && (!here || distanceInMetres(fix, here) - Math.min(Math.max(fix.accuracy_m ?? 0, 0), 100) <= ARRIVAL_RADIUS_M)
+      // Panel demo build: arrival is not checked against the stop (lib/endpoints).
+      const near = IS_DEMO_BUILD || !!fix && (!here || distanceInMetres(fix, here) - Math.min(Math.max(fix.accuracy_m ?? 0, 0), 100) <= ARRIVAL_RADIUS_M)
       if (near) await markArrived(bookingId, targetOf(leg))
       await openStepsOrProof(idx, true)
     })()

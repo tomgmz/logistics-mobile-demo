@@ -1,4 +1,5 @@
 import * as Location from 'expo-location'
+import { IS_DEMO_BUILD } from './endpoints'
 
 /**
  * How close the driver has to be to confirm a stop.
@@ -104,6 +105,10 @@ export async function checkStopProximity(
   stopLabel: string,
 ): Promise<ProximityCheck> {
   const fix = await readCurrentFix()
+
+  // Panel demo build: the driver is in the room, not at the stop, so the stop
+  // is never refused for distance. The demo API skips the same check.
+  if (IS_DEMO_BUILD) return { withinRadius: true, distanceM: null, fix, message: null }
 
   if (!fix) {
     return {

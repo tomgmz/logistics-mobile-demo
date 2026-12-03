@@ -7,6 +7,7 @@ import {
   type StepStage, type StepTimes,
 } from '../../../lib/stopSteps'
 import { distanceInMetres, readCurrentFix } from '../../../lib/stopGeofence'
+import { IS_DEMO_BUILD } from '../../../lib/endpoints'
 
 const D = {
   bg:    '#161616',
@@ -62,7 +63,8 @@ export function StopStepModal({ visible, kind, label, times, stop, onRecord, onP
     if (next === 'proof') { onProof(); return }
     setBusy(true)
     try {
-      if (next === 'arrived') {
+      // Panel demo build: arrival is not checked against the stop (lib/endpoints).
+      if (next === 'arrived' && !IS_DEMO_BUILD) {
         // Logged at the stop, not before it.
         const fix = await Promise.race([
           readCurrentFix().catch(() => null),
