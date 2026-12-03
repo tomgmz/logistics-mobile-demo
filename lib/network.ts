@@ -1,4 +1,5 @@
 import NetInfo, { type NetInfoState } from '@react-native-community/netinfo'
+import { API_URL } from './endpoints'
 
 /**
  * One answer to "is this phone online?", used everywhere the app decides
@@ -16,7 +17,7 @@ import NetInfo, { type NetInfoState } from '@react-native-community/netinfo'
  * request that follows will tell the truth soon enough.
  */
 
-const API_BASE = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/$/, '')
+const API_BASE = (API_URL ?? '').replace(/\/$/, '')
 
 export function isOnline(state: Pick<NetInfoState, 'isConnected' | 'isInternetReachable'> | null | undefined): boolean {
   if (!state) return false

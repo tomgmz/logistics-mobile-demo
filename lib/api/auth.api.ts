@@ -8,9 +8,10 @@ import { Platform } from 'react-native'
 import { jwtDecode } from 'jwt-decode'
 import { cachedFetch } from '../query/useApiQuery'
 import { qk } from '../query/keys'
+import { API_URL } from '../endpoints'
 
 function getApiUrl(): string {
-  const url = process.env.EXPO_PUBLIC_API_URL
+  const url = API_URL
   if (!url) throw new Error('EXPO_PUBLIC_API_URL is not set in your environment.')
   return url
 }
