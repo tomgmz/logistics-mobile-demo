@@ -40,9 +40,7 @@
         "EXPO_PUBLIC_DEMO_MODE": "1",
         "EXPO_PUBLIC_API_URL": "https://logistics-backend-demo-production.up.railway.app/api",
         "EXPO_PUBLIC_SUPABASE_URL": "https://itmbgcovbiekepjpjizz.supabase.co",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_4V7-jYDBpLn6UlbtQ0yRmQ_pYzMJi7S",
-        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY": "$EXPO_PUBLIC_GOOGLE_MAPS_API_KEY",
-        "EXPO_PUBLIC_NAV_PROVIDER": "$EXPO_PUBLIC_NAV_PROVIDER",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_4V7-jYDBpLn6UlbtQ0yRmQ_pYzMJi7S",
         "EXPO_PUBLIC_IOS_PASSKEYS": "0"
       }
     },
